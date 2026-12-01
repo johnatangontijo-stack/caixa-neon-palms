@@ -192,7 +192,7 @@ const P0={imp:4,pag:3.67,shop:2,camisa:75,emb:4,frete:3.75,kg:140,perda:10,op:50
 const PL=[['imp','Imposto (%)'],['pag','Taxa de pagamento média (%)'],['shop','Taxa Shopify (%)'],['camisa','Custo da camisa (R$)'],['emb','Embalagem por pedido (R$)'],['frete','Frete que você banca por pedido (R$)'],['kg','Filamento por kg (R$)'],['perda','Perda de impressão (%)'],['op','Fixos da operação (R$/mês)'],['cont','Contador (R$/mês)'],['parc','Parcela da impressora (R$)'],['nParc','Total de parcelas'],['pro','Meta de pró-labore (R$)'],['alvo','Margem líquida alvo (%)'],['cap','Horas de impressora por mês']];
 const TABS=[['caixa','Caixa','M3 10h18M5 10V7l7-4 7 4v3M6 10v8m4-8v8m4-8v8m4-8v8M3 20h18'],['vendas','Vendas','M4 6h16M4 12h16M4 18h10'],['simular','Simular','M4 20V10m6 10V4m6 16v-7m6 7v-4'],['produtos','Produtos','M20 7l-8-4-8 4v10l8 4 8-4zM4 7l8 4 8-4M12 11v10'],['ajustes','Ajustes','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7.4-3a7.4 7.4 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14.5 2h-5l-.4 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7.4 7.4 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2l.4 2.6h5l.4-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z']];
 let S={p:{...P0},inv:{parcelasPagas:0,rolos:0,usados:0},sim:{}},PR=[],SALES=[],user=null,mon=new Date(),filt='todas',signup=false,lastGoals=-1;
-mon.setDate(1);
+mon.setDate(1);mon.setHours(0,0,0,0);const INICIO=new Date(2026,11,1);if(mon<INICIO)mon=new Date(INICIO);
 
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 function openSheet(html){$('sheetBody').innerHTML=html;$('sheet').classList.add('on');document.body.style.overflow='hidden'}
@@ -299,7 +299,7 @@ window.addEventListener('hashchange',route);
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button,li,[data-close]');if(!b)return;const d=b.dataset;
  if(d.close!==undefined)return closeSheet();
- if(d.mon){mon.setMonth(mon.getMonth()+(+d.mon));lastGoals=-1;loadSales();return}
+ if(d.mon){const nx=new Date(mon);nx.setMonth(nx.getMonth()+(+d.mon));if(nx<INICIO)return toast('O caixa começa em dezembro de 2026');mon=nx;lastGoals=-1;loadSales();return}
  if(d.f){filt=d.f;document.querySelectorAll('#vFil button').forEach(x=>x.classList.toggle('on',x===b));rVendas();return}
  if(d.sim){S.sim[d.sim]=Math.max(0,(+S.sim[d.sim]||0)+(+d.d));rSim();saveSettings();return}
  if(d.inv){S.inv[d.inv]=Math.max(0,Math.min(S.p.nParc,(+S.inv[d.inv]||0)+(+d.d)));renderAll();saveSettings();return}
