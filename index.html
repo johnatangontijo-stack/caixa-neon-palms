@@ -1,101 +1,103 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2a1640">
+<meta name="theme-color" content="#1a0f2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Caixa NP">
 <title>Caixa Neon Palms</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a1640'/%3E%3Cpath d='M16 28V14M16 14c-3-5-8-5-10-3 4-1 7 0 10 3zm0 0c3-5 8-5 10-3-4-1-7 0-10 3zm0 0c-1-5-5-8-8-8 3 1 6 4 8 8zm0 0c1-5 5-8 8-8-3 1-6 4-8 8z' stroke='%23ff4f9a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: caixa de loja, sem enfeite — números grandes, toques grandes, linguagem de balcão
-   IDEA: a maquininha/extrato do banco no bolso: um número que importa no topo, lista de movimentos embaixo
-   PICTURE: o lucro do mês gigante com as barras de pró-labore e margem, metas que vão sendo riscadas
-   COLOUR and TYPE: tinta ameixa #2a1640, magenta da marca #e0267a, piscina #0fa39a; Manrope nos números, DM Sans no texto
-   LAYOUT: celular primeiro — barra de abas embaixo; no computador a mesma coluna, mais larga, abas no topo */
-:root{color-scheme:light dark;--bg:light-dark(#f6f3f8,#140c20);--card:light-dark(#ffffff,#21162f);--ink:light-dark(#1e1230,#f3edf8);--mute:light-dark(#6d6280,#a99cbc);--line:light-dark(#e7e0ee,#34264a);--brand:#e0267a;--brand2:light-dark(#2a1640,#f3edf8);--ok:light-dark(#0b8a82,#35d1c6);--warn:light-dark(#b45309,#f6a24a);--bad:light-dark(#c62828,#ff7272);--soft:light-dark(#f1ebf6,#2b1e3d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: letreiro de loja 24h na beira da praia — divertido, números grandes, toques grandes
+   IDEA: um letreiro de neon que acende estrelas conforme as metas do mês batem
+   PICTURE: o lucro do mês enorme dentro do letreiro, estrelas e barras de pró-labore e margem
+   COLOUR and TYPE: noite roxa #1a0f2e, magenta #ff2e88, piscina #2ee6d6, pôr do sol #ff8a3d; Unbounded nos números, Rubik no texto
+   LAYOUT: celular primeiro — abas embaixo; no computador a mesma coluna, mais larga, abas no topo */
+:root{color-scheme:dark;--bg:#1a0f2e;--bg2:#24163f;--card:#2c1b4d;--ink:#f7eefe;--mute:#c4b1e6;--line:#46306f;--brand:#ff2e88;--cy:#2ee6d6;--ok:#2ee6d6;--warn:#ff8a3d;--bad:#ff5c5c;--soft:#120a22}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-h1,h2,h3{margin:0;line-height:1.15}h1{font:800 22px Manrope,sans-serif}h2{font:800 20px Manrope,sans-serif}h3{font-size:16px}
-.num{font-family:Manrope,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-header.top{position:sticky;top:0;z-index:20;background:var(--brand2);color:light-dark(#fff,#140c20);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
-:root[data-theme=dark] header.top{color:#140c20}
-header.top .logo{display:flex;align-items:center;gap:8px;font:800 17px Manrope,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.15}h1{font:800 22px Unbounded,sans-serif}h2{font:800 20px Unbounded,sans-serif}h3{font-size:16px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+header.top{position:sticky;top:0;z-index:20;background:rgba(26,15,46,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+header.top .logo{display:flex;align-items:center;gap:8px;font:800 17px Unbounded,sans-serif}
 header.top .sp{flex:1}
-.tabs{display:flex;gap:4px}
-.tabs a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500;opacity:.8}
-.tabs a.on{background:rgba(255,255,255,.16);opacity:1}
+.tabs{display:flex;gap:6px}
+.tabs a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px}
+.tabs a.on{border-color:var(--cy);color:var(--cy)}
 main{max-width:980px;margin:0 auto;padding:16px}
 .view{display:none}.view.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.card.hero{background:radial-gradient(120% 90% at 85% 0%,#5a1d5e 0%,transparent 60%),var(--bg2);border:2px solid var(--brand);box-shadow:0 0 0 4px rgba(255,46,136,.12),0 0 40px rgba(255,46,136,.22) inset}
 .hero .lbl{color:var(--mute);font-size:14px}
-.big{font:800 clamp(38px,11vw,60px)/1.05 Manrope,sans-serif;letter-spacing:-.02em;margin:4px 0 2px;white-space:nowrap}
-.big.neg{color:var(--bad)}
+.big{font:800 clamp(36px,10vw,60px)/1.05 Unbounded,sans-serif;margin:6px 0 2px;white-space:nowrap;color:var(--cy);text-shadow:0 0 18px rgba(46,230,214,.55)}
+.big.neg{color:var(--bad);text-shadow:0 0 18px rgba(255,92,92,.5)}
+.stars{display:flex;gap:6px;margin:10px 0 2px}.stars svg{width:clamp(28px,7vw,40px);height:auto;color:var(--line);transition:transform .4s,filter .4s}
+.stars svg.on{color:var(--warn);filter:drop-shadow(0 0 8px var(--warn));transform:scale(1.08)}
 .month{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.month strong{font:800 18px Manrope,sans-serif}
+.month strong{font:800 17px Unbounded,sans-serif}
 .meter{margin-top:14px}.meter .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:6px}
-.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .6s ease}
-.bar.ok i{background:var(--ok)}
+.bar{height:14px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--warn));border-radius:99px;transition:width .6s ease}
+.bar.ok i{background:linear-gradient(90deg,#1aa79c,var(--cy))}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 @media(min-width:720px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.kpi span{display:block;color:var(--mute);font-size:13px}.kpi b{font:800 20px Manrope,sans-serif;font-variant-numeric:tabular-nums}.kpi small{display:block;color:var(--mute);font-size:13px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.kpi span{display:block;color:var(--mute);font-size:13px}.kpi b{font:800 17px Unbounded,sans-serif;font-variant-numeric:tabular-nums}.kpi small{display:block;color:var(--warn);font-size:13px}
 .goals{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .goals li{display:flex;align-items:center;gap:10px;font-size:15px}
-.goals i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
-.goals li.done i{background:var(--ok);border-color:var(--ok)}.goals li.done i::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.goals li.done span{color:var(--mute);text-decoration:line-through}
+.goals i{width:12px;height:12px;border-radius:50%;background:var(--line);flex:none}
+.goals li.done i{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.goals li.done span{color:var(--ink)}.goals li span{color:var(--mute)}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .list li:last-child{border-bottom:0}
 .list .t{flex:1}.list .t small{display:block;color:var(--mute);font-size:13px}
 .list .v{text-align:right;flex:none}.list .v small{display:block;font-size:13px}
-.tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);vertical-align:middle}
-.tag.sh{background:light-dark(#e6f6f4,#123a37);color:var(--ok)}.tag.bad{color:var(--bad)}.tag.warn{color:var(--warn)}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute);vertical-align:middle}
+.tag.sh{border-color:var(--cy);color:var(--cy)}.tag.bad{color:var(--bad);border-color:var(--bad)}.tag.warn{color:var(--warn);border-color:var(--warn)}
 .pos{color:var(--ok)}.neg{color:var(--bad)}.mute{color:var(--mute)}
 .sec{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;gap:10px}
 .dre{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:15px}.dre span:nth-child(even){text-align:right}
 .dre .tot{font-weight:700;border-top:1px solid var(--line);padding-top:8px}
-button,.btn{font:600 16px "DM Sans",sans-serif;min-height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button.pri{background:var(--brand);border-color:var(--brand);color:#fff}
-button.ghost{background:transparent;border-color:transparent;color:var(--brand)}
+button,.btn{font:600 16px Rubik,sans-serif;min-height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+button:hover,.btn:hover{border-color:var(--cy)}
+button.pri{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 18px rgba(255,46,136,.35)}
+button.ghost,.btn.ghost{background:transparent;border-color:transparent;color:var(--brand)}
 button.icon{min-width:46px;padding:0;font-size:22px;line-height:1}
 button:disabled{opacity:.5}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-input,select{font:16px "DM Sans",sans-serif;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+input,select{font:16px Rubik,sans-serif;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
 label.f{display:grid;gap:6px;font-size:14px;color:var(--mute);margin-bottom:12px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end}
-.check{display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px;color:var(--ink)}.check input{width:22px;min-height:22px}
-.step{display:flex;align-items:center;gap:6px}.step b{min-width:28px;text-align:center;font:800 18px Manrope,sans-serif}
+.check{display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px;color:var(--ink)}.check input{width:22px;min-height:22px;accent-color:var(--brand)}
+.step{display:flex;align-items:center;gap:6px}.step b{min-width:28px;text-align:center;font:800 17px Unbounded,sans-serif}
 .step button{min-width:42px;min-height:42px;padding:0;border-radius:12px;font-size:20px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chips button{flex:none;min-height:38px;border-radius:99px;font-size:14px}.chips button.on{background:var(--brand2);color:light-dark(#fff,#140c20);border-color:var(--brand2)}
-.pill{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
-.pill.ok{background:light-dark(#e6f6f4,#123a37);color:var(--ok)}.pill.mid{background:light-dark(#fff4e5,#3a2a12);color:var(--warn)}.pill.bad{background:light-dark(#fdecec,#3d1a1f);color:var(--bad)}
-nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chips button{flex:none;min-height:38px;border-radius:99px;font-size:14px}.chips button.on{border-color:var(--cy);color:var(--cy)}
+.pill{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--soft);border:1px solid var(--line)}
+.pill.ok{border-color:var(--cy);color:var(--cy)}.pill.mid{border-color:var(--warn);color:var(--warn)}.pill.bad{border-color:var(--bad);color:var(--bad)}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(26,15,46,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav.bottom a{display:grid;justify-items:center;gap:2px;padding:8px 2px 10px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:500}
-nav.bottom a svg{width:24px;height:24px}nav.bottom a.on{color:var(--brand)}
+nav.bottom a svg{width:24px;height:24px}nav.bottom a.on{color:var(--brand)}nav.bottom a.on svg{filter:drop-shadow(0 0 6px rgba(255,46,136,.6))}
 @media(min-width:760px){nav.bottom{display:none}body{padding-bottom:24px}}
 @media(max-width:759px){.tabs{display:none}}
-.fab{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:19;border-radius:99px;box-shadow:0 8px 24px rgba(224,38,122,.35)}
+.fab{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:19;border-radius:99px}
 @media(min-width:760px){.fab{bottom:24px;right:24px}}
 .sheet{position:fixed;inset:0;z-index:40;display:none}.sheet.on{display:block}
-.sheet .bg{position:absolute;inset:0;background:rgba(20,12,32,.5)}
-.sheet .body{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease}
-@media(min-width:760px){.sheet .body{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:auto;top:6vh;border-radius:22px;max-height:88vh;animation:none}}
+.sheet .bg{position:absolute;inset:0;background:rgba(10,5,20,.65)}
+.sheet .body{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg2);border-top:2px solid var(--brand);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease}
+@media(min-width:760px){.sheet .body{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:auto;top:6vh;border:2px solid var(--brand);border-radius:22px;max-height:88vh;animation:none}}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:-6px auto 12px}
 .sheet .acts{display:flex;gap:10px;margin-top:8px}.sheet .acts button{flex:1}
-.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:60;background:var(--brand2);color:light-dark(#fff,#140c20);padding:12px 16px;border-radius:14px;font-weight:600;transition:transform .3s;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:60;background:var(--warn);color:#1a0f2e;padding:12px 16px;border-radius:14px;font-weight:700;transition:transform .3s;max-width:92vw;box-shadow:0 0 24px rgba(255,138,61,.45)}
 .toast.on{transform:translate(-50%,0)}
-.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--brand2)}
-.login .card{width:min(420px,100%);padding:24px}
-.login h1{font-size:26px;margin:10px 0 4px}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(100% 70% at 80% 0%,#5a1d5e 0%,transparent 60%),var(--bg)}
+.login .card{width:min(420px,100%);padding:24px;border:2px solid var(--brand);box-shadow:0 0 40px rgba(255,46,136,.22) inset}
+.login h1{font-size:24px;margin:10px 0 4px}
 .err{color:var(--bad);font-size:14px;min-height:20px}
 .empty{color:var(--mute);text-align:center;padding:24px 8px}
-.rank{counter-reset:r}.rank li.add::before{content:none}.rank li:not(.add)::before{counter-increment:r;content:counter(r);font:800 16px Manrope,sans-serif;color:var(--brand);width:22px;flex:none}
+.rank{counter-reset:r}.rank li.add::before{content:none}.rank li:not(.add)::before{counter-increment:r;content:counter(r);font:800 16px Unbounded,sans-serif;color:var(--warn);width:22px;flex:none}
 .copy{display:flex;gap:8px}.copy input{font-size:13px}
 .note{font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -127,12 +129,13 @@ nav.bottom a svg{width:24px;height:24px}nav.bottom a.on{color:var(--brand)}
   <div class="card hero">
    <div class="lbl">Lucro do mês, já descontando fixos e parcela</div>
    <div class="big num" id="cLucro">R$ 0</div>
+   <div class="stars" id="cStars" aria-hidden="true"></div>
    <div class="lbl" id="cSub"></div>
    <div class="meter"><div class="row"><span>Pró-labore</span><span class="num" id="cProT"></span></div><div class="bar"><i id="cPro"></i></div></div>
    <div class="meter"><div class="row"><span>Margem líquida</span><span class="num" id="cMarT"></span></div><div class="bar ok"><i id="cMar"></i></div></div>
   </div>
   <div class="kpis" id="cKpis"></div>
-  <div class="card"><div class="sec" style="margin-top:0"><h3>Metas do mês</h3><span class="pill mid" id="cGoalN"></span></div><ul class="goals" id="cGoals"></ul></div>
+  <div class="card"><div class="sec" style="margin-top:0"><h3>Missões do mês</h3><span class="pill mid" id="cGoalN"></span></div><ul class="goals" id="cGoals"></ul></div>
   <div class="card"><h3 style="margin-bottom:10px">Para onde foi o dinheiro</h3><div class="dre" id="cDre"></div><p class="note" id="cWarn"></p></div>
   <div class="sec"><h2>Últimas vendas</h2><a href="#vendas" class="btn ghost" style="display:grid;place-items:center;text-decoration:none">Ver todas</a></div>
   <div class="card" style="padding-block:4px"><ul class="list" id="cLast"></ul></div>
@@ -212,7 +215,7 @@ function goals(M){const p=S.p,pago=(+S.inv.parcelasPagas||0)>=p.nParc;return[
  ['Pagar a parcela da impressora',pago||M.contr>=p.op+p.cont+p.parc],
  ['Margem líquida de '+p.alvo+'%',M.rec>0&&M.m>=p.alvo/100],
  ['Pró-labore de '+brl0(p.pro),M.liq>=p.pro],
- ['Pró-labore e margem juntos',M.liq>=p.pro&&M.m>=p.alvo/100]]}
+ ['Lendário: pró-labore e margem juntos',M.liq>=p.pro&&M.m>=p.alvo/100]]}
 const pill=m=>'<span class="pill '+(m>=S.p.alvo/100?'ok':m>=0?'mid':'bad')+'">'+pct(m)+'</span>';
 
 /* ---------- telas ---------- */
@@ -225,8 +228,9 @@ function rCaixa(){$('monLbl').textContent=monName();document.querySelectorAll('.
  const tick=M.n?M.rec/M.n:0,falta=Math.max(0,p.pro+M.fx-M.contr),camisa=PR.find(x=>x.ativo&&x.grupo==='Camisas'),uc=camisa?unit(camisa).luc:0;
  $('cKpis').innerHTML=[['Faturamento',brl0(M.rec)],['Ticket médio',brl0(tick)],['Lucro por venda',brl0(M.n?M.contr/M.n:0)],['Falta p/ pró-labore',falta?brl0(falta):'Batido',falta&&uc>0?'≈ '+Math.ceil(falta/uc)+' camisas':'']].map(k=>'<div class="kpi"><span>'+k[0]+'</span><b>'+k[1]+'</b>'+(k[2]?'<small>'+k[2]+'</small>':'')+'</div>').join('');
  const G=goals(M),n=G.filter(g=>g[1]).length;$('cGoalN').textContent=n+' de 5';
+ const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="currentColor"/></svg>';$('cStars').innerHTML=G.map(g=>STAR.replace('<svg','<svg class="'+(g[1]?'on':'')+'"')).join('');
  $('cGoals').innerHTML=G.map(g=>'<li class="'+(g[1]?'done':'')+'"><i></i><span>'+esc(g[0])+'</span></li>').join('');
- if(lastGoals>=0&&n>lastGoals)toast('Meta batida: '+G.filter(g=>g[1]).pop()[0]);lastGoals=n;
+ if(lastGoals>=0&&n>lastGoals)toast(n===5?'Nível lendário! Todas as metas do mês batidas.':'Estrela '+n+' acesa: '+G.filter(g=>g[1]).pop()[0]);lastGoals=n;
  $('cDre').innerHTML=[['Faturamento (sem frete)',M.rec],['Impostos e taxas',-M.ded],['Camisas, filamento, embalagem',-M.cmv],['Fixos e parcela',-M.fx],['Lucro',M.liq,1],['Pró-labore',-pro,1],['Fica no caixa',M.liq-pro,1]].map(r=>'<span'+(r[2]?' class="tot"':'')+'>'+r[0]+'</span><span class="num'+(r[2]?' tot':'')+'">'+brl0(r[1])+'</span>').join('');
  $('cWarn').textContent=(M.miss?M.miss+' item(ns) vendido(s) sem produto ligado: o custo deles não entrou. Abra Vendas › Sem custo. ':'')+(M.rec*12>180000?'Nesse ritmo o faturamento passa de R$ 180 mil em 12 meses e o imposto sobe de faixa.':'');
  $('cLast').innerHTML=SALES.slice(0,5).map(saleLi).join('')||'<li class="empty">As vendas aparecem aqui assim que entrarem.</li>'}
